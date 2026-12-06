@@ -113,14 +113,6 @@ const SEED_DATA = [
   "note": ""
  },
  {
-  "id": 15,
-  "category": "가족과 사랑",
-  "title": "손녀에게 들려줄 할아버지의 동화 한 편 쓰기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
   "id": 16,
   "category": "가족과 사랑",
   "title": "가족 이름으로 작은 장학금 또는 기부 시작하기",
@@ -1201,14 +1193,6 @@ const SEED_DATA = [
   "note": ""
  },
  {
-  "id": 151,
-  "category": "기록과 추억",
-  "title": "손녀에게 전할 삶의 조언 50가지 적기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
   "id": 152,
   "category": "기록과 추억",
   "title": "가장 힘들었던 시기와 극복 과정을 솔직히 기록하기",
@@ -1641,14 +1625,6 @@ const SEED_DATA = [
   "note": ""
  },
  {
-  "id": 206,
-  "category": "사람과 관계",
-  "title": "손녀와 함께 나무 한 그루 심고 이름 붙이기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
   "id": 207,
   "category": "사람과 관계",
   "title": "가족 모두의 생일과 기념일을 손글씨 달력으로 만들기",
@@ -2033,14 +2009,6 @@ const SEED_DATA = [
   "note": ""
  },
  {
-  "id": 255,
-  "category": "집과 농촌 프로젝트",
-  "title": "마당에서 별자리 관측회를 열어 손녀에게 별 이야기 들려주기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
   "id": 256,
   "category": "집과 농촌 프로젝트",
   "title": "수확한 과일로 가족 이름의 작은 잼 세트 만들기",
@@ -2220,14 +2188,6 @@ const SEED_DATA = [
   "id": 278,
   "category": "문화와 창작",
   "title": "내 블로그의 대표 글 50편을 다시 다듬기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
-  "id": 279,
-  "category": "문화와 창작",
-  "title": "손녀와 함께 스톱모션 애니메이션 만들기",
   "done": false,
   "doneDate": "",
   "note": ""

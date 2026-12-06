@@ -831,8 +831,16 @@ function peekItems(col){
 }
 
 /* 취미 ↔ 세컨라이프 컬렉션 전환 */
-function switchCollection(key){
-  if((key !== "hobby" && key !== "life2") || key === activeCol) return;
+let switching = false;
+async function switchCollection(key){
+  if((key !== "hobby" && key !== "life2") || key === activeCol || switching) return;
+  switching = true;
+  try{
+    /* 대기 중이거나 진행 중인 저장이 있으면 먼저 현재 컬렉션 기준으로 끝낸다.
+       (그렇지 않으면 변경분이 다른 컬렉션 기준으로 저장되어 유실될 수 있음) */
+    if(syncTimer){ clearTimeout(syncTimer); syncTimer = null; if(gh.token) await syncNow(); }
+    while(syncing) await new Promise(r=>setTimeout(r,80));
+  }catch(e){ console.error(e); }
   activeCol = key;
   localStorage.setItem(ACTIVE_KEY, key);
   ghSha = null;                       // 데이터 파일이 바뀌므로 sha 무효화
@@ -843,6 +851,7 @@ function switchCollection(key){
   applyLanguage();                    // hero · 스위처 · 라벨 갱신
   syncUrl();
   render();
+  switching = false;
   initRemote();                       // 새 컬렉션의 원격 데이터 동기화
 }
 
@@ -972,6 +981,7 @@ function scheduleSync(){
 }
 async function syncNow(){
   if(!gh.token){ toast("먼저 GitHub 연동을 설정하세요."); openGhSettings(); return; }
+  syncTimer = null;
   if(syncing){ syncQueued = true; return; }
   syncing = true;
   setPill("busy","☁ GitHub에 저장 중…");
@@ -1530,7 +1540,7 @@ function exportData(){
   const blob = new Blob([JSON.stringify(items, null, 1)], {type:"application/json"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `bucket-list-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.download = `bucket-list-${activeCol === "life2" ? "2ndlife" : "hobby"}-backup-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   URL.revokeObjectURL(a.href);
   toast("⬇ 백업 파일을 내려받았습니다.");

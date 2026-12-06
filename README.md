@@ -102,7 +102,7 @@ bucket-list/
     ├── data.json                  # 취미 버킷리스트 현재 데이터 (홈페이지가 자동 커밋)
     ├── data.js                    # 취미 초기 시드 데이터 (초기화 기능용)
     ├── data-2ndlife.json          # 세컨라이프 버킷리스트 현재 데이터 (홈페이지가 자동 커밋)
-    ├── data-2ndlife.js            # 세컨라이프 초기 74개 시드 데이터 (초기화 기능용)
+    ├── data-2ndlife.js            # 세컨라이프 초기 82개 시드 데이터 (초기화 기능용)
     ├── assets/
     │   └── site.js                # 접속 코드 게이트 로직 (initAuth / unlock)
     └── config/

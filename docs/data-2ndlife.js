@@ -92,5 +92,10 @@ const SEED_DATA_2NDLIFE = [
  { "id": 75, "category": "오픈소스와 기술", "title": "ISMS-P(정보보호·개인정보보호 관리체계) 보안 자격증 취득하기",  "done": false, "doneDate": "", "note": "" },
  { "id": 76, "category": "연구와 논문",     "title": "의학 저널에 논문 투고하기",                       "done": false, "doneDate": "", "note": "" },
  { "id": 77, "category": "귀농과 땅",       "title": "정부지원 은퇴자 체류형 농장 농업 창업 자금 지원사업에 응모하기", "done": false, "doneDate": "", "note": "" },
- { "id": 78, "category": "연구와 논문",     "title": "AI 에이전트 기반 1인 연구소 사업자 등록·개설하기",         "done": false, "doneDate": "", "note": "" }
+ { "id": 78, "category": "연구와 논문",     "title": "AI 에이전트 기반 1인 연구소 사업자 등록·개설하기",         "done": false, "doneDate": "", "note": "" },
+
+ { "id": 79, "category": "귀농과 땅", "title": "겨울 동치미를 장독에 직접 담가 숙성시키기", "done": false, "doneDate": "", "note": "" },
+ { "id": 80, "category": "귀농과 땅", "title": "농막에 전기 온수기를 설치해 겨울 온수 사용 시작하기", "done": false, "doneDate": "", "note": "" },
+ { "id": 81, "category": "귀농과 땅", "title": "나무의사 자격증 취득 방법 알아보고 도전하기", "done": false, "doneDate": "", "note": "" },
+ { "id": 82, "category": "자산과 은퇴 설계", "title": "회사 퇴직 지원 프로그램을 활용해 은퇴 전환 계획 세우기", "done": false, "doneDate": "", "note": "" }
 ];

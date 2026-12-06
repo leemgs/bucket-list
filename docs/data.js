@@ -25,14 +25,6 @@ const SEED_DATA = [
   "note": ""
  },
  {
-  "id": 4,
-  "category": "가족과 사랑",
-  "title": "손녀와 하루 종일 놀며 사진 앨범 만들기",
-  "done": false,
-  "doneDate": "",
-  "note": ""
- },
- {
   "id": 5,
   "category": "가족과 사랑",
   "title": "가족의 옛 사진 100장을 골라 디지털 복원하기",

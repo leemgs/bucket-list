@@ -1,5 +1,5 @@
 {
- "savedAt": "2026-12-06T01:49:20.473Z",
+ "savedAt": "2026-12-10T05:17:28.839Z",
  "items": [
   {
    "id": 1,
@@ -88,8 +88,8 @@
    "title": "주말 농부에서 전업 귀농으로 전환하는 계획 완성하기",
    "done": false,
    "doneDate": "",
-   "note": "",
-   "updatedAt": "2026-08-12T23:09:08.312Z"
+   "note": "준비 중 — 10/25 사내 퇴직 지원 프로그램 파악, 10/31 2026 K-FARM FORUM(수원역) 일정 (Calendar)",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 11,
@@ -169,8 +169,8 @@
    "title": "은퇴 후에도 매년 top-tier 논문 한 편 이상 내기",
    "done": false,
    "doneDate": "",
-   "note": "진행 중 — 10/9·10/18 TII 저널 RAMSES 논문 재제출, 12/4 THMS 재제출 + Nature 신규 제출 일정 (Calendar)",
-   "updatedAt": "2026-12-06T01:45:43.104Z"
+   "note": "진행 중 — 10/9·10/18 TII 저널 RAMSES 논문 재제출, 12/4 THMS 재제출 + Nature 신규 제출 일정 (Calendar). 게재 확정 여부는 미확인",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 20,
@@ -187,8 +187,8 @@
    "title": "IEEE 저널 리뷰어·TPC 활동 꾸준히 이어가기",
    "done": true,
    "doneDate": "2023-08-01",
-   "note": "리뷰어/TPC 지속 — 10/15 ICCE 2027 TPC, 10/23 ICCE 논문 11건 리뷰, 11/24 TMC 논문 R1 리뷰(~12/13) (Calendar)",
-   "updatedAt": "2026-12-06T01:45:43.104Z"
+   "note": "리뷰어/TPC 지속 — 10/15 ICCE 2027 TPC, 10/23 ICCE 논문 11건 리뷰, 11/24 TMC 논문 R1 리뷰(~12/13), 12/8 리뷰어 목록(reviewer.txt) 정리 (Calendar)",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 22,
@@ -601,17 +601,17 @@
    "title": "은퇴 후 30년 현금 흐름 계획 완성하기",
    "done": false,
    "doneDate": "",
-   "note": "",
-   "updatedAt": "2026-08-12T23:09:08.312Z"
+   "note": "진행 중 — 매월 월세 수령, 주식 분할 매수(11/6·11/23·11/27·12/9), 11/5 연말정산 재무 특강, 10/25 퇴직 지원 프로그램 파악 (Calendar). 30년 현금흐름표는 아직 미작성",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 68,
    "category": "자산과 은퇴 설계",
    "title": "패시브 인컴 파이프라인 하나 이상 구축하기",
-   "done": false,
-   "doneDate": "",
-   "note": "",
-   "updatedAt": "2026-08-12T23:09:08.312Z"
+   "done": true,
+   "doneDate": "2026-12-08",
+   "note": "천안 신한APT 월세를 매월 8일 380,000원 수령 중 (Calendar 12/8 확인)",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 69,
@@ -700,8 +700,8 @@
    "title": "AI 에이전트 기반 1인 연구소 사업자 등록·개설하기",
    "done": false,
    "doneDate": "",
-   "note": "",
-   "updatedAt": "2026-08-12T23:09:08.312Z"
+   "note": "준비 중 — 12/3~12/4 S/W Dev with AI 교육(재택, AI 활용 개발 실습) 참여 일정 (Calendar). 사업자 등록은 아직 전",
+   "updatedAt": "2026-12-10T05:17:28.839Z"
   },
   {
    "id": 79,

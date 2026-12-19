@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="취미 300가지와 세컨라이프 목표를 한곳에서 관리하는 나의 인생 버킷리스트 — 완료 체크, 소감 메모, 대시보드, GitHub 자동 저장.">
+<meta name="theme-color" content="#2f5d46">
 <title>내 인생의 버킷리스트 · 취미 & 세컨라이프</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌟</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Nanum+Myeongjo:wght@700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
   --bg:#f6f4ef;
@@ -21,23 +25,32 @@
   --radius:16px;
   --shadow:0 2px 10px rgba(60,50,30,.07);
   --shadow-lg:0 14px 40px rgba(60,50,30,.16);
+  --accent-strong:#2b5a44;
+  --gold-soft:#fbf3e2;
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  font-family:"Noto Sans KR",-apple-system,sans-serif;
+  font-family:"Pretendard Variable","Pretendard","Noto Sans KR",-apple-system,BlinkMacSystemFont,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.6;
-  min-height:100vh;
+  min-height:100vh;-webkit-text-size-adjust:100%;
+  word-break:keep-all;
 }
+::selection{background:rgba(61,122,93,.22)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
 input,select,textarea{font-family:inherit;font-size:15px}
 
 /* ---------- Hero ---------- */
 .hero{
   position:relative;
-  background:linear-gradient(135deg,#1e3d2f 0%,#2f5d46 45%,#3d7a5d 100%);
+  background:
+    radial-gradient(900px 420px at 85% -20%,rgba(255,216,138,.22),transparent 60%),
+    linear-gradient(135deg,#1b382c 0%,#2f5d46 45%,#3d7a5d 100%);
   color:#fdfbf6;
-  padding:52px 24px 110px;
+  padding:56px 24px 112px;
   overflow:hidden;
 }
 .hero::before{
@@ -74,10 +87,11 @@ input,select,textarea{font-family:inherit;font-size:15px}
 }
 .hero-actions{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;
   transition:transform .15s,box-shadow .15s,background .15s;
 }
+.btn:focus-visible{outline:3px solid #ffd88a;outline-offset:2px}
 .btn:active{transform:scale(.97)}
 .btn-primary{background:var(--gold);color:#2b2213;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .btn-primary:hover{background:#dcae52}
@@ -116,8 +130,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 }
 .chip{
   flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
-  padding:9px 15px;border-radius:999px;background:var(--card);
-  border:1.5px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink-soft);
+  min-height:40px;padding:9px 15px;border-radius:999px;background:var(--card);
+  border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink-soft);
   box-shadow:var(--shadow);transition:all .15s;white-space:nowrap;
 }
 .chip .cnt{
@@ -143,15 +157,21 @@ input,select,textarea{font-family:inherit;font-size:15px}
   border-radius:12px;overflow:hidden;box-shadow:var(--shadow);
 }
 .seg button{
-  padding:10px 16px;font-size:13.5px;font-weight:500;color:var(--ink-soft);
+  min-height:44px;padding:10px 16px;font-size:13.5px;font-weight:600;color:var(--ink-soft);
   transition:background .15s;
 }
 .seg button:not(:last-child){border-right:1.5px solid var(--line)}
 .seg button.active{background:var(--accent);color:#fff}
 .toolbar .btn-add{
-  background:var(--accent);color:#fff;border-radius:12px;padding:11px 18px;
-  font-weight:600;box-shadow:var(--shadow);
+  background:var(--accent);color:#fff;border-radius:12px;min-height:44px;padding:11px 18px;
+  font-weight:700;box-shadow:var(--shadow);
 }
+.toolbar .sort{
+  display:inline-flex;align-items:center;gap:6px;background:var(--card);
+  border:1.5px solid var(--line);border-radius:12px;padding:0 10px;box-shadow:var(--shadow);
+  font-size:13px;color:var(--ink-soft);font-weight:600;min-height:44px;
+}
+.toolbar .sort select{border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink);outline:none;padding:6px 2px}
 .toolbar .btn-add:hover{background:#336749}
 
 /* ---------- Section ---------- */
@@ -179,8 +199,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 .card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
 .card.done{background:#f8f7f2;border-color:var(--line)}
 .card .check{
-  flex:none;width:26px;height:26px;border-radius:9px;margin-top:2px;
-  border:2px solid #cfc9bc;display:grid;place-items:center;font-size:15px;color:#fff;
+  flex:none;width:30px;height:30px;border-radius:10px;margin-top:2px;
+  border:2px solid #cfc9bc;display:grid;place-items:center;font-size:16px;color:#fff;
   transition:all .18s;background:#fff;
 }
 .card .check:hover{border-color:var(--accent)}
@@ -203,8 +223,8 @@ input,select,textarea{font-family:inherit;font-size:15px}
 }
 .card:hover .ops,.card:focus-within .ops{opacity:1}
 .card .ops button{
-  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
-  font-size:14px;color:var(--ink-soft);background:var(--bg);
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  font-size:15px;color:var(--ink-soft);background:var(--bg);
 }
 .card .ops button:hover{background:var(--line);color:var(--ink)}
 .card .ops button.del:hover{background:#f7e4e1;color:var(--danger)}
@@ -392,10 +412,21 @@ footer a{color:var(--accent);font-weight:700}
 
 @media (max-width:760px){
   .statgrid{grid-template-columns:repeat(2,1fr)}
-  .hero{padding:40px 18px 100px}
+  .hero{padding:40px 18px 104px}
   .grid{grid-template-columns:1fr}
-  .card .ops{opacity:1}
+  .card{flex-wrap:wrap}
+  .card .body{flex:1 1 calc(100% - 52px)}
+  .card .ops{position:static;opacity:1;margin-left:auto;gap:6px;order:3}
+  .card .ops button{width:44px;height:44px;font-size:17px}
+  .card .check{width:44px;height:44px;border-radius:13px;font-size:20px}
+  .chip{min-height:44px}
+  .seg button{padding:11px 14px}
+  .view-tabs a{padding:12px 18px}
   .hero-controls{position:static;top:auto;justify-content:center;margin:0 auto 16px}
+  .language-switcher button,.collection-switcher button{min-height:36px;padding:5px 12px}
+  .toolbar .sort{flex:1 1 180px;justify-content:space-between}
+  .toolbar .sort select{flex:1}
+  .modal-actions .btn{min-height:48px}
 }
 
 /* ---------- Access gate (invite-only) ---------- */
@@ -539,6 +570,16 @@ body.gate-locked{overflow:hidden}
       <button data-s="todo" onclick="setStatus('todo',this)">도전 중</button>
       <button data-s="done" onclick="setStatus('done',this)">완료</button>
     </div>
+    <label class="sort" for="sortSelect">
+      <span aria-hidden="true">↕</span>
+      <select id="sortSelect" aria-label="정렬" onchange="setSort(this.value)">
+        <option value="default">기본 순서</option>
+        <option value="updated">최근 수정순</option>
+        <option value="title">제목순</option>
+        <option value="todo">도전 중 먼저</option>
+        <option value="done">완료 먼저</option>
+      </select>
+    </label>
     <button class="btn-add" onclick="openAdd()">＋ 버킷 추가</button>
   </div>
   </div><!-- /listControls -->
@@ -546,7 +587,7 @@ body.gate-locked{overflow:hidden}
   <div id="listArea"></div>
 </main>
 
-<button class="fab" title="새 버킷 추가" onclick="openAdd()">＋</button>
+<button class="fab" type="button" title="새 버킷 추가" aria-label="새 버킷 추가" onclick="openAdd()">＋</button>
 
 <!-- Add / Edit modal -->
 <div class="overlay" id="editOverlay">
@@ -761,6 +802,7 @@ const COPY = {
     categoryProgress:"분야별 달성 현황",cardHint:"카드를 누르면 해당 분야 목록으로 이동합니다",total:"전체",
     completed:"완료",inProgress:"도전 중",completeSuffix:"완료",empty:"조건에 맞는 버킷리스트가 없습니다.<br>검색어나 필터를 바꾸거나, 새 버킷을 추가해 보세요.",
     add:"＋ 새 버킷 추가",addShort:"＋ 버킷 추가",export:"⬇ 내보내기(백업)",import:"⬆ 가져오기",reset:"↺ 초기화",github:"⚙ GitHub 연동",
+    sortDefault:"기본 순서",sortUpdated:"최근 수정순",sortTitle:"제목순",sortTodo:"도전 중 먼저",sortDone:"완료 먼저",sortLabel:"정렬",edit:"수정",del:"삭제",markDone:"완료로 표시",markTodo:"완료 취소",addFab:"새 버킷 추가",
     search:"버킷리스트 검색… (제목, 소감)",rate:"전체 달성률",totalStat:"전체 버킷",doneStat:"완료한 버킷",todoStat:"도전 중인 버킷",
     footer:"🌟 완료하면 체크하고, 완료일과 짧은 소감을 남기세요. 매년 생일이나 연초에 목록을 다시 읽고 삶의 변화에 맞게 수정합니다.",
     footerSync:"<b>⚙ GitHub 연동</b>을 설정하면 변경 사항이 저장소의 <code>docs/</code> 데이터 파일에 자동 커밋됩니다 · 미연동 시에는 이 브라우저에만 저장되니 <b>내보내기</b>로 백업하세요."},
@@ -768,6 +810,7 @@ const COPY = {
     categoryProgress:"Progress by category",cardHint:"Select a card to view that category",total:"Total",
     completed:"Completed",inProgress:"In progress",completeSuffix:"complete",empty:"No bucket-list items match these filters.<br>Try another search or filter, or add a new bucket.",
     add:"＋ Add bucket",addShort:"＋ Add bucket",export:"⬇ Export (backup)",import:"⬆ Import",reset:"↺ Reset",github:"⚙ GitHub sync",
+    sortDefault:"Default order",sortUpdated:"Recently updated",sortTitle:"Title (A–Z)",sortTodo:"In progress first",sortDone:"Completed first",sortLabel:"Sort",edit:"Edit",del:"Delete",markDone:"Mark as done",markTodo:"Mark as not done",addFab:"Add a new bucket",
     search:"Search buckets… (title or note)",rate:"Overall progress",totalStat:"Total buckets",doneStat:"Completed",todoStat:"In progress",
     footer:"🌟 Check off completed goals and record the date and a short reflection. Revisit the list each year and adapt it as life changes.",
     footerSync:"Set up <b>⚙ GitHub sync</b> to commit changes automatically to a data file under <code>docs/</code>. Without sync, data stays only in this browser, so use <b>Export</b> for backups."}
@@ -781,7 +824,7 @@ let savedAt = null;              // 데이터 마지막 수정 시각(ISO) — �
 let tombs = {};                  // 삭제 기록 {id: 삭제시각ISO} — 기기 간 병합용
 let items = loadLocal(COL());    // 활성 컬렉션의 항목들
 const requestedView = new URLSearchParams(location.search).get("view");
-let state = { cat:"all", status:"all", q:"", view:requestedView === "list" ? "list" : "dash" };
+let state = { cat:"all", status:"all", q:"", sort:localStorage.getItem("bucketList.sort") || "default", view:requestedView === "list" ? "list" : "dash" };
 let editingId = null, deletingId = null;
 
 /* 지정한 컬렉션의 로컬 데이터를 읽어 전역 savedAt/tombs 를 세팅하고 items 배열을 반환 */
@@ -920,7 +963,15 @@ function setPill(cls, text){
   p.textContent = text;
 }
 function b64EncodeUtf8(str){
-  return btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+  // 청크 단위 변환: 큰 데이터(수십 KB)를 한 번에 펼치면 브라우저 인자 개수 한도를 넘어
+  // RangeError가 날 수 있으므로 32KB씩 나눠 이어 붙인다.
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  const CHUNK = 0x8000;
+  for(let i = 0; i < bytes.length; i += CHUNK){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CHUNK));
+  }
+  return btoa(bin);
 }
 function b64DecodeUtf8(b64){
   const bin = atob(b64.replace(/\n/g,""));
@@ -1242,6 +1293,17 @@ function applyLanguage(){
   [tr("rate"),tr("totalStat"),tr("doneStat"),tr("todoStat")].forEach((x,i)=>labels[i].textContent=x);
   document.getElementById("footerHelp").textContent=tr("footer");
   document.getElementById("footerSync").innerHTML=tr("footerSync");
+  const sortSel = document.getElementById("sortSelect");
+  if(sortSel){
+    [["default","sortDefault"],["updated","sortUpdated"],["title","sortTitle"],["todo","sortTodo"],["done","sortDone"]].forEach(([v,k])=>{
+      const o = sortSel.querySelector(`option[value="${v}"]`);
+      if(o) o.textContent = tr(k);
+    });
+    sortSel.setAttribute("aria-label", tr("sortLabel"));
+    sortSel.value = state.sort;
+  }
+  const fab = document.querySelector(".fab");
+  if(fab){ fab.title = tr("addFab"); fab.setAttribute("aria-label", tr("addFab")); }
 }
 function gotoCat(c, status){
   state.cat = c;
@@ -1279,7 +1341,7 @@ function renderDash(){
     const d = list.filter(i=>i.done).length;
     const t = list.length - d;
     const pct = list.length ? Math.round(d/list.length*100) : 0;
-    html += `<button class="dash-card" onclick="gotoCat('${c.replace(/'/g,"\\'")}','all')">
+    html += `<button type="button" class="dash-card" data-goto-cat="${esc(c)}">
       <div class="dash-ring">
         <svg width="62" height="62" viewBox="0 0 62 62">
           <circle cx="31" cy="31" r="26" fill="none" stroke="#e7e2d8" stroke-width="7"/>
@@ -1329,8 +1391,18 @@ function renderRail(){
 }
 function chipHtml(key, icon, label, total, done){
   const active = state.cat===key ? " active" : "";
-  return `<button class="chip${active}" onclick="setCat('${key.replace(/'/g,"\\'")}')">
-    <span>${icon}</span>${esc(label)}<span class="cnt">${done}/${total}</span></button>`;
+  return `<button type="button" class="chip${active}" data-set-cat="${esc(key)}" aria-pressed="${state.cat===key}">
+    <span aria-hidden="true">${icon}</span>${esc(label)}<span class="cnt">${done}/${total}</span></button>`;
+}
+function sortItems(list){
+  const arr = list.slice();
+  const idAsc = (a,b)=> a.id - b.id;
+  if(state.sort === "updated") arr.sort((a,b)=> ts(b.updatedAt) - ts(a.updatedAt) || idAsc(a,b));
+  else if(state.sort === "title") arr.sort((a,b)=> String(a.title||"").localeCompare(String(b.title||""), language === "en" ? "en" : "ko") || idAsc(a,b));
+  else if(state.sort === "todo") arr.sort((a,b)=> Number(a.done) - Number(b.done) || idAsc(a,b));
+  else if(state.sort === "done") arr.sort((a,b)=> Number(b.done) - Number(a.done) || idAsc(a,b));
+  else arr.sort(idAsc);
+  return arr;
 }
 
 function matches(it){
@@ -1339,7 +1411,8 @@ function matches(it){
   if(state.status==="todo" && it.done) return false;
   if(state.q){
     const q = state.q.toLowerCase();
-    if(!(it.title.toLowerCase().includes(q) || (it.note||"").toLowerCase().includes(q))) return false;
+    const hay = [it.title || "", it.note || "", it.category || "", catLabel(it.category)].join(" ").toLowerCase();
+    if(!hay.includes(q)) return false;
   }
   return true;
 }
@@ -1350,7 +1423,7 @@ function renderList(){
   let html = "", shown = 0;
 
   for(const c of cats){
-    const list = items.filter(i=>i.category===c && matches(i));
+    const list = sortItems(items.filter(i=>i.category===c && matches(i)));
     if(!list.length) continue;
     const all = items.filter(i=>i.category===c);
     const done = all.filter(i=>i.done).length;
@@ -1372,18 +1445,19 @@ function renderList(){
 }
 
 function cardHtml(it){
-  const dateHtml = it.done && it.doneDate ? `<div class="date">🗓️ ${esc(it.doneDate)} 완료</div>` : "";
-  const noteHtml = it.note ? `<div class="note"><span>💬</span><span>${esc(it.note)}</span></div>` : "";
+  const dateHtml = it.done && it.doneDate ? `<div class="date">🗓️ ${esc(it.doneDate)} ${esc(tr("completed"))}</div>` : "";
+  const noteHtml = it.note ? `<div class="note"><span aria-hidden="true">💬</span><span>${esc(it.note)}</span></div>` : "";
+  const doneLabel = it.done ? tr("markTodo") : tr("markDone");
   return `<div class="card${it.done?" done":""}">
-    <button class="check" title="${it.done?"완료 취소":"완료로 표시"}" onclick="toggleDone(${it.id})">${it.done?"✓":""}</button>
+    <button type="button" class="check" aria-pressed="${!!it.done}" aria-label="${esc(doneLabel)}: ${esc(it.title)}" title="${esc(doneLabel)}" onclick="toggleDone(${it.id})">${it.done?"✓":""}</button>
     <div class="body">
       <div class="no">No.${it.id}</div>
       <div class="title">${esc(it.title)}</div>
       ${dateHtml}${noteHtml}
     </div>
     <div class="ops">
-      <button title="수정" onclick="openEdit(${it.id})">✏️</button>
-      <button class="del" title="삭제" onclick="askDelete(${it.id})">🗑️</button>
+      <button type="button" aria-label="${esc(tr("edit"))}: ${esc(it.title)}" title="${esc(tr("edit"))}" onclick="openEdit(${it.id})">✏️</button>
+      <button type="button" class="del" aria-label="${esc(tr("del"))}: ${esc(it.title)}" title="${esc(tr("del"))}" onclick="askDelete(${it.id})">🗑️</button>
     </div>
   </div>`;
 }
@@ -1395,6 +1469,17 @@ function esc(s){
 
 /* ============ 필터 ============ */
 function setCat(c){ state.cat = c; render(); }
+function setSort(v){
+  state.sort = v || "default";
+  try{ localStorage.setItem("bucketList.sort", state.sort); }catch(e){}
+  render();
+}
+document.addEventListener("click", e => {
+  const dash = e.target.closest && e.target.closest("[data-goto-cat]");
+  if(dash){ gotoCat(dash.dataset.gotoCat, "all"); return; }
+  const chip = e.target.closest && e.target.closest("[data-set-cat]");
+  if(chip) setCat(chip.dataset.setCat);
+});
 function setStatus(s, btn){
   state.status = s;
   document.querySelectorAll("#statusSeg button").forEach(b=>b.classList.toggle("active", b===btn));
@@ -1542,7 +1627,7 @@ function exportData(){
   a.href = URL.createObjectURL(blob);
   a.download = `bucket-list-${activeCol === "life2" ? "2ndlife" : "hobby"}-backup-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
   toast("⬇ 백업 파일을 내려받았습니다.");
 }
 function importData(ev){
@@ -1555,12 +1640,17 @@ function importData(ev){
       if(!Array.isArray(data) || !data.every(x=>x && typeof x.title==="string" && typeof x.category==="string"))
         throw new Error("형식 오류");
       const now = new Date().toISOString();
-      items = data.map((x,idx)=>({
-        id: Number.isInteger(x.id) ? x.id : idx+1,
-        category: x.category, title: x.title,
-        done: !!x.done, doneDate: x.doneDate || "", note: x.note || "",
-        updatedAt: x.updatedAt || now
-      }));
+      const usedIds = new Set();
+      let nextId = data.reduce((m,x)=> Math.max(m, Number.isInteger(x.id) ? x.id : 0), 0) + 1;
+      items = data.map(x => {
+        let id = (Number.isInteger(x.id) && x.id > 0 && !usedIds.has(x.id)) ? x.id : nextId++;
+        usedIds.add(id);
+        return {
+          id, category: String(x.category), title: String(x.title),
+          done: !!x.done, doneDate: x.doneDate || "", note: x.note || "",
+          updatedAt: x.updatedAt || now
+        };
+      });
       persist(); render();
       toast(`⬆ ${items.length}개 항목을 가져왔습니다.`);
     }catch(e){

@@ -10,13 +10,17 @@
  *   1) 페이지는 기본적으로 잠긴(게이트) 상태로 표시됩니다.
  *   2) 사용자가 입력한 코드를 브라우저에서 SHA-256으로 해시합니다.
  *   3) config/access.json 의 digest 목록과 비교해 일치하면 통과시키고,
- *      허용 상태를 sessionStorage 에 기록합니다(탭을 닫으면 사라짐).
- *   4) access.json 의 version 을 올리면 기존 세션 허용이 무효화됩니다.
+ *      일치한 digest 를 localStorage 의 공통 키(leemgs_pages_access_v1)에 기록합니다.
+ *      leemgs.github.io 의 다른 프로젝트 사이트와 같은 origin 이라 한 번 입력하면
+ *      브라우저를 닫았다 열거나 다른 프로젝트로 옮겨도 다시 입력하지 않아도 됩니다.
+ *   4) access.json 의 digest 목록에서 해당 digest 가 빠지면(코드 교체·폐기)
+ *      기존 허용은 자동으로 무효화됩니다.
  * ===================================================================== */
 (function (global) {
   'use strict';
 
-  var GRANT_KEY  = 'siteAccessGranted';
+  var GRANT_KEY  = 'siteAccessGranted';            // 레거시(같은 탭 유지용, 호환 목적)
+  var SHARED_KEY = 'leemgs_pages_access_v1';        // leemgs.github.io 공통 허용 키(localStorage)
   var CONFIG_URL = 'config/access.json';
   var config = null;
 
@@ -42,11 +46,21 @@
   function grantToken() {
     return 'v' + (config ? config.version : '?');
   }
-  function isGranted() {
-    try { return sessionStorage.getItem(GRANT_KEY) === grantToken(); }
-    catch (e) { return false; }
+  /* 공통 키에 저장된 digest 를 읽는다. localStorage 가 막힌 환경에서는 sessionStorage 로 폴백. */
+  function readSharedGrant() {
+    try { var v = localStorage.getItem(SHARED_KEY); if (v) return String(v).toLowerCase(); } catch (e) {}
+    try { var s = sessionStorage.getItem(SHARED_KEY); if (s) return String(s).toLowerCase(); } catch (e) {}
+    return '';
   }
-  function remember() {
+  /* 공통 키(localStorage)에 저장된 digest 가 현재 허용 digest 목록에 있어야 통과 */
+  function isGranted() {
+    var saved = readSharedGrant();
+    return !!saved && digests().indexOf(saved) !== -1;
+  }
+  function remember(digest) {
+    var d = String(digest || '').toLowerCase();
+    try { localStorage.setItem(SHARED_KEY, d); } catch (e) {}
+    try { sessionStorage.setItem(SHARED_KEY, d); } catch (e) {}
     try { sessionStorage.setItem(GRANT_KEY, grantToken()); } catch (e) {}
   }
 
@@ -88,7 +102,7 @@
       await loadConfig();
       var hash = await sha256Hex(code);
       if (digests().indexOf(hash) !== -1) {
-        remember();
+        remember(hash);
         setError('');
         if (input) input.value = '';
         showGate(false);
